@@ -1,8 +1,8 @@
 name: propkatraj
 channels:
   - conda-forge
-  - defaults
 dependencies:
+  - setuptools>=61.2,<81
   - MDAnalysis>=2.0.0
   - MDAnalysisTests>=2.0.0
   - pandas
@@ -12,4 +12,4 @@ dependencies:
   - codecov
   - pip
   - pip:
-    - propka==3.2
+    - propka>=3.3
