@@ -114,7 +114,8 @@ class PropkaTraj(AnalysisBase):
 
         try:
             # TODO: it would be nice to allow for other options, maybe for 3.2?
-            mol = pk.single(pstream, optargs=['--quiet'])
+            # Compatible with propka==3.5.1
+            mol = pk.single(pstream, optargs=['--quiet'], stream=pstream.stream)
         except (IndexError, AttributeError) as err:
             errmsg = "failure on frame: {0}".format(self._ts.frame)
             if not self.skip_failure:
@@ -132,7 +133,7 @@ class PropkaTraj(AnalysisBase):
             # extract pka estimates from each residue
             self._pkas.append([g.pka_value for g in groups])
             if self._columns is None:
-                self._columns = [g.atom.resNumb for g in groups]
+                self._columns = [g.atom.res_num for g in groups]
         finally:
             # deallocate stream
             pstream.close(force=True)
